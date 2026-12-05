@@ -37,9 +37,12 @@ FONT = "Segoe UI, Ubuntu, Sans-Serif"
 
 
 def api(path):
-    out = subprocess.run(["gh", "api", "--paginate", path, "-q", ".[] | [.full_name, .fork] | @tsv"],
-                         capture_output=True, text=True, env={**os.environ, "GH_TOKEN": TOKEN}).stdout
-    return [l.split("\t") for l in out.splitlines() if l]
+    r = subprocess.run(["gh", "api", "--paginate", path, "-q", ".[] | [.full_name, .fork] | @tsv"],
+                       capture_output=True, text=True, env={**os.environ, "GH_TOKEN": TOKEN})
+    if r.returncode != 0:
+        print(f"WARNING: {path}: {(r.stderr or r.stdout).strip()[:300]}", file=sys.stderr)
+        return []
+    return [l.split("	") for l in r.stdout.splitlines() if "	" in l]
 
 
 def repos():
