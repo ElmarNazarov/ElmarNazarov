@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="240" viewBox="0 0 495 240" role="img" aria-label="Commit overview">
 <rect x="0.5" y="0.5" width="494" height="239" rx="4.5" fill="#1a1b27"/>
 <text x="25" y="35" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="18" font-weight="600" fill="#70a5fd" text-anchor="start">Commit Overview</text>
-<text x="25.0" y="72" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="22" font-weight="700" fill="#bf91f3" text-anchor="start">7 624</text>
+<text x="25.0" y="72" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="22" font-weight="700" fill="#bf91f3" text-anchor="start">7 633</text>
 <text x="25.0" y="90" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#38bdae" text-anchor="start">commits</text>
 <text x="136.2" y="72" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="22" font-weight="700" fill="#bf91f3" text-anchor="start">42</text>
 <text x="136.2" y="90" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#38bdae" text-anchor="start">repositories</text>
@@ -22,7 +22,7 @@
 <text x="339.3" y="163.0" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="10" font-weight="400" fill="#38bdae" text-anchor="middle">1756</text>
 <text x="339.3" y="204" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#7a88a8" text-anchor="middle">2025</text>
 <rect x="392.2" y="126.0" width="77.8" height="64.0" rx="3" fill="#bf91f3"/>
-<text x="431.1" y="122.0" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="10" font-weight="400" fill="#38bdae" text-anchor="middle">4885</text>
+<text x="431.1" y="122.0" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="10" font-weight="400" fill="#38bdae" text-anchor="middle">4894</text>
 <text x="431.1" y="204" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#7a88a8" text-anchor="middle">2026</text>
 <text x="25" y="230" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="9" font-weight="400" fill="#7a88a8" text-anchor="start">commits per year (last 7 years) in the main branch of my repositories; totals above are for all years</text>
 </svg>
