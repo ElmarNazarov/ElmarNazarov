@@ -123,7 +123,7 @@ Application for optimizing solar panel placement based on sunlight and shadow an
 ## Connect With Me
 
 - Email: **Elmar.Nazarov.A@gmail.com**
-- Location: **Baku, Azerbaijan**
+- Telegram: **[@Elmar_N](https://t.me/Elmar_N)**
 - GitHub: **[@ElmarNazarov](https://github.com/ElmarNazarov)**
 
 ---
