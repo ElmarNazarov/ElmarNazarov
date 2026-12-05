@@ -105,8 +105,8 @@ Application for optimizing solar panel placement based on sunlight and shadow an
 <br />
 
 <img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=ElmarNazarov&theme=tokyonight"
-  alt="GitHub stats"
+  src="assets/commit-overview.svg"
+  alt="Commit overview"
 />
 
 <br />
@@ -114,13 +114,6 @@ Application for optimizing solar panel placement based on sunlight and shadow an
 <img
   src="assets/top-languages.svg"
   alt="Top languages by commit"
-/>
-
-<br />
-
-<img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=ElmarNazarov&theme=tokyonight&utcOffset=4"
-  alt="Productive time"
 />
 
 </div>

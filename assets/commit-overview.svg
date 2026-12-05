@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="215" viewBox="0 0 495 215" role="img" aria-label="Commit overview">
+<rect x="0.5" y="0.5" width="494" height="214" rx="4.5" fill="#1a1b27"/>
+<text x="25" y="35" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="18" font-weight="600" fill="#70a5fd" text-anchor="start">Commit Overview</text>
+<text x="25" y="72" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="22" font-weight="700" fill="#bf91f3" text-anchor="start">7 624</text>
+<text x="25" y="90" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#38bdae" text-anchor="start">commits</text>
+<text x="175" y="72" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="22" font-weight="700" fill="#bf91f3" text-anchor="start">42</text>
+<text x="175" y="90" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#38bdae" text-anchor="start">repositories</text>
+<text x="325" y="72" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="22" font-weight="700" fill="#bf91f3" text-anchor="start">2022+</text>
+<text x="325" y="90" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#38bdae" text-anchor="start">active since</text>
+<rect x="25.0" y="188.0" width="46.0" height="2.0" rx="3" fill="#bf91f3"/>
+<text x="48.0" y="184.0" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="10" font-weight="400" fill="#38bdae" text-anchor="middle">4</text>
+<text x="48.0" y="204" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#7a88a8" text-anchor="middle">2022</text>
+<rect x="93.0" y="183.4" width="46.0" height="6.6" rx="3" fill="#bf91f3"/>
+<text x="116.0" y="179.4" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="10" font-weight="400" fill="#38bdae" text-anchor="middle">503</text>
+<text x="116.0" y="204" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#7a88a8" text-anchor="middle">2023</text>
+<rect x="161.0" y="183.8" width="46.0" height="6.2" rx="3" fill="#bf91f3"/>
+<text x="184.0" y="179.8" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="10" font-weight="400" fill="#38bdae" text-anchor="middle">476</text>
+<text x="184.0" y="204" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#7a88a8" text-anchor="middle">2024</text>
+<rect x="229.0" y="167.0" width="46.0" height="23.0" rx="3" fill="#bf91f3"/>
+<text x="252.0" y="163.0" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="10" font-weight="400" fill="#38bdae" text-anchor="middle">1756</text>
+<text x="252.0" y="204" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#7a88a8" text-anchor="middle">2025</text>
+<rect x="297.0" y="126.0" width="46.0" height="64.0" rx="3" fill="#bf91f3"/>
+<text x="320.0" y="122.0" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="10" font-weight="400" fill="#38bdae" text-anchor="middle">4885</text>
+<text x="320.0" y="204" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11" font-weight="400" fill="#7a88a8" text-anchor="middle">2026</text>
+<text x="25" y="208" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="9" font-weight="400" fill="#7a88a8" text-anchor="start">commits in the default branch of my repos, incl. private and organization</text>
+</svg>
