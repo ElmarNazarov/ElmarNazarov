@@ -40,8 +40,8 @@ def api(path):
     r = subprocess.run(["gh", "api", "--paginate", path, "-q", ".[] | [.full_name, .fork] | @tsv"],
                        capture_output=True, text=True, env={**os.environ, "GH_TOKEN": TOKEN})
     if r.returncode != 0:
-        print(f"WARNING: {path}: {(r.stderr or r.stdout).strip()[:300]}", file=sys.stderr)
-        return []
+        # любая ошибка доступа = неполные данные: лучше упасть, чем перезаписать картинки неверными цифрами
+        sys.exit(f"ERROR: {path}: {(r.stderr or r.stdout).strip()[:300]}")
     return [l.split("	") for l in r.stdout.splitlines() if "	" in l]
 
 

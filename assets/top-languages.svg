@@ -1,21 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="215" viewBox="0 0 495 215" role="img" aria-label="Top languages by commit">
 <rect x="0.5" y="0.5" width="494" height="214" rx="4.5" fill="#1a1b27"/>
 <text x="25" y="35" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="18" font-weight="600" fill="#70a5fd" text-anchor="start">Top Languages by Commit</text>
-<path d="M345.00,46.00 A62,62 0 1 1 285.84,126.55 L308.74,119.37 A38,38 0 1 0 345.00,70.00 Z" fill="#3572A5"/>
-<path d="M285.84,126.55 A62,62 0 0 1 331.54,47.48 L336.75,70.91 A38,38 0 0 0 308.74,119.37 Z" fill="#3178c6"/>
-<path d="M331.54,47.48 A62,62 0 0 1 341.99,46.07 L343.16,70.04 A38,38 0 0 0 336.75,70.91 Z" fill="#e34c26"/>
-<path d="M341.99,46.07 A62,62 0 0 1 345.00,46.00 L345.00,70.00 A38,38 0 0 0 343.16,70.04 Z" fill="#7a88a8"/>
+<path d="M345.00,46.00 A62,62 0 1 1 342.24,169.94 L343.31,145.96 A38,38 0 1 0 345.00,70.00 Z" fill="#3572A5"/>
+<path d="M342.24,169.94 A62,62 0 0 1 285.49,125.40 L308.53,118.66 A38,38 0 0 0 343.31,145.96 Z" fill="#3178c6"/>
+<path d="M285.49,125.40 A62,62 0 0 1 300.38,64.95 L317.65,81.62 A38,38 0 0 0 308.53,118.66 Z" fill="#f1e05a"/>
+<path d="M300.38,64.95 A62,62 0 0 1 317.86,52.26 L328.36,73.83 A38,38 0 0 0 317.65,81.62 Z" fill="#a9a1e8"/>
+<path d="M317.86,52.26 A62,62 0 0 1 335.05,46.80 L338.90,70.49 A38,38 0 0 0 328.36,73.83 Z" fill="#A97BFF"/>
+<path d="M335.05,46.80 A62,62 0 0 1 342.64,46.05 L343.55,70.03 A38,38 0 0 0 338.90,70.49 Z" fill="#e34c26"/>
+<path d="M342.64,46.05 A62,62 0 0 1 345.00,46.00 L345.00,70.00 A38,38 0 0 0 343.55,70.03 Z" fill="#7a88a8"/>
 <rect x="25" y="52" width="12" height="12" rx="2" fill="#3572A5"/>
 <text x="45" y="62" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">Python</text>
-<text x="170" y="62" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">70.2%</text>
+<text x="170" y="62" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">50.7%</text>
 <rect x="25" y="71" width="12" height="12" rx="2" fill="#3178c6"/>
 <text x="45" y="81" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">TypeScript</text>
-<text x="170" y="81" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">26.4%</text>
-<rect x="25" y="90" width="12" height="12" rx="2" fill="#e34c26"/>
-<text x="45" y="100" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">HTML</text>
-<text x="170" y="100" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">2.7%</text>
-<rect x="25" y="109" width="12" height="12" rx="2" fill="#7a88a8"/>
-<text x="45" y="119" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">Other</text>
-<text x="170" y="119" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">0.8%</text>
+<text x="170" y="81" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">19.8%</text>
+<rect x="25" y="90" width="12" height="12" rx="2" fill="#f1e05a"/>
+<text x="45" y="100" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">JavaScript</text>
+<text x="170" y="100" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">16.7%</text>
+<rect x="25" y="109" width="12" height="12" rx="2" fill="#a9a1e8"/>
+<text x="45" y="119" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">CSS</text>
+<text x="170" y="119" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">5.6%</text>
+<rect x="25" y="128" width="12" height="12" rx="2" fill="#A97BFF"/>
+<text x="45" y="138" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">Kotlin</text>
+<text x="170" y="138" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">4.6%</text>
+<rect x="25" y="147" width="12" height="12" rx="2" fill="#e34c26"/>
+<text x="45" y="157" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">HTML</text>
+<text x="170" y="157" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">2.0%</text>
+<rect x="25" y="166" width="12" height="12" rx="2" fill="#7a88a8"/>
+<text x="45" y="176" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">Other</text>
+<text x="170" y="176" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">0.6%</text>
 <text x="25" y="207" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="9" font-weight="400" fill="#7a88a8" text-anchor="start">share of lines changed in my commits, all repos (incl. private)</text>
 </svg>
