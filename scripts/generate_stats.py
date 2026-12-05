@@ -106,7 +106,8 @@ def render_languages(langs):
     other = total - sum(v for _, v in main_)
     if other > 0:
         main_.append(("Other", other))
-    W, H, cx, cy, R, r = 495, 215, 345, 108, 62, 38
+    W, H, cx, cy, R, r = 495, 215, 405, 118, 60, 36
+    top = max(v for _, v in main_)
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Top languages by commit">',
          '<rect x="0.5" y="0.5" width="494" height="214" rx="4.5" fill="#1a1b27"/>',
          text(25, 35, "Top Languages by Commit", 18, "#70a5fd", "600")]
@@ -121,41 +122,50 @@ def render_languages(langs):
              f"L{xy[2][0]:.2f},{xy[2][1]:.2f} A{r},{r} 0 {large} 0 {xy[3][0]:.2f},{xy[3][1]:.2f} Z")
         p.append(f'<path d="{d}" fill="{COLORS.get(name, "#7a88a8")}"/>')
         angle = a2
-    y = 62
+    y = 64
     for name, v in main_:
-        p.append(f'<rect x="25" y="{y - 10}" width="12" height="12" rx="2" fill="{COLORS.get(name, "#7a88a8")}"/>')
+        color = COLORS.get(name, "#7a88a8")
+        p.append(f'<rect x="25" y="{y - 10}" width="12" height="12" rx="2" fill="{color}"/>')
         p.append(text(45, y, name, 13, "#38bdae"))
-        p.append(text(170, y, f"{100 * v / total:.1f}%", 13, "#38bdae", anchor="end"))
-        y += 19
+        p.append(f'<rect x="130" y="{y - 9}" width="150" height="9" rx="4.5" fill="#2a2c3d"/>')
+        p.append(f'<rect x="130" y="{y - 9}" width="{max(4, 150 * v / top):.1f}" height="9" rx="4.5" fill="{color}"/>')
+        p.append(text(335, y, f"{100 * v / total:.1f}%", 13, "#38bdae", anchor="end"))
+        y += 18
     p.append(text(25, 207, "share of lines changed in my commits, all repos (incl. private)", 9, "#7a88a8"))
     p.append("</svg>")
     open("assets/top-languages.svg", "w", encoding="utf-8").write("\n".join(p))
 
 
+CHART_YEARS = 7  # на графике последние N лет; цифры сверху считаются за все годы
+
+
 def render_overview(years, used):
     total = sum(years.values())
-    yrs = sorted(years)
-    mx = max(years.values())
+    first, last = int(min(years)), int(max(years))
+    window = list(range(max(first, last - CHART_YEARS + 1), last + 1))
+    counts = [years.get(str(y), 0) for y in window]
+    mx = max(counts)
     W, H = 495, 240
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Commit overview">',
          '<rect x="0.5" y="0.5" width="494" height="239" rx="4.5" fill="#1a1b27"/>',
          text(25, 35, "Commit Overview", 18, "#70a5fd", "600")]
-    x = 25
-    for num, label in [(f"{total:,}".replace(",", " "), "commits"), (str(used), "repositories"), (yrs[0] + "+", "active since")]:
-        p.append(text(x, 72, num, 22, "#bf91f3", "700"))
-        p.append(text(x, 90, label, 11, "#38bdae"))
-        x += 150
-    n = len(yrs)
-    bw = min(46, (W - 50 - 12 * (n - 1)) / n)
-    gap = 12 if n > 5 else 22
+    stats = [(f"{total:,}".replace(",", " "), "commits"), (str(used), "repositories"),
+             (str(last - first + 1), "years active"), (f"{first}", "active since")]
+    col = (W - 50) / len(stats)
+    for i, (num, label) in enumerate(stats):
+        p.append(text(f"{25 + i * col:.1f}", 72, num, 22, "#bf91f3", "700"))
+        p.append(text(f"{25 + i * col:.1f}", 90, label, 11, "#38bdae"))
+    n = len(window)
+    gap = 14
+    bw = (W - 50 - gap * (n - 1)) / n
     base, top = 190, 112
-    for i, y in enumerate(yrs):
-        h = max(2, (base - top - 14) * years[y] / mx)
+    for i, (yr, c) in enumerate(zip(window, counts)):
+        h = max(2, (base - top - 14) * c / mx)
         bx = 25 + i * (bw + gap)
         p.append(f'<rect x="{bx:.1f}" y="{base - h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="3" fill="#bf91f3"/>')
-        p.append(text(f"{bx + bw / 2:.1f}", f"{base - h - 4:.1f}", years[y], 10, "#38bdae", anchor="middle"))
-        p.append(text(f"{bx + bw / 2:.1f}", base + 14, y, 11, "#7a88a8", anchor="middle"))
-    p.append(text(25, 230, "commits by year in the main branch of my repositories (personal, private and organization)", 9, "#7a88a8"))
+        p.append(text(f"{bx + bw / 2:.1f}", f"{base - h - 4:.1f}", c, 10, "#38bdae", anchor="middle"))
+        p.append(text(f"{bx + bw / 2:.1f}", base + 14, yr, 11, "#7a88a8", anchor="middle"))
+    p.append(text(25, 230, f"commits per year (last {CHART_YEARS} years) in the main branch of my repositories; totals above are for all years", 9, "#7a88a8"))
     p.append("</svg>")
     open("assets/commit-overview.svg", "w", encoding="utf-8").write("\n".join(p))
 
