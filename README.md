@@ -97,23 +97,30 @@ Application for optimizing solar panel placement based on sunlight and shadow an
 
 <div align="center">
 
-<img 
-  src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ElmarNazarov&theme=tokyonight" 
-  alt="GitHub Profile Summary" 
+<img
+  src="https://streak-stats.demolab.com/?user=ElmarNazarov&theme=tokyonight&hide_border=true"
+  alt="Contribution streak"
 />
 
 <br />
 
-<img 
-  src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ElmarNazarov&theme=tokyonight" 
-  alt="Repos Per Language" 
+<img
+  src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=ElmarNazarov&theme=tokyonight"
+  alt="GitHub stats"
 />
 
 <br />
 
-<img 
-  src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=ElmarNazarov&theme=tokyonight" 
-  alt="Most Commit Language" 
+<img
+  src="assets/top-languages.svg"
+  alt="Top languages by commit"
+/>
+
+<br />
+
+<img
+  src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=ElmarNazarov&theme=tokyonight&utcOffset=4"
+  alt="Productive time"
 />
 
 </div>
