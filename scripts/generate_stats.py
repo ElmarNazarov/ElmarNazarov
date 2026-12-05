@@ -136,9 +136,9 @@ def render_overview(years, used):
     total = sum(years.values())
     yrs = sorted(years)
     mx = max(years.values())
-    W, H = 495, 215
+    W, H = 495, 240
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Commit overview">',
-         '<rect x="0.5" y="0.5" width="494" height="214" rx="4.5" fill="#1a1b27"/>',
+         '<rect x="0.5" y="0.5" width="494" height="239" rx="4.5" fill="#1a1b27"/>',
          text(25, 35, "Commit Overview", 18, "#70a5fd", "600")]
     x = 25
     for num, label in [(f"{total:,}".replace(",", " "), "commits"), (str(used), "repositories"), (yrs[0] + "+", "active since")]:
@@ -155,7 +155,7 @@ def render_overview(years, used):
         p.append(f'<rect x="{bx:.1f}" y="{base - h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="3" fill="#bf91f3"/>')
         p.append(text(f"{bx + bw / 2:.1f}", f"{base - h - 4:.1f}", years[y], 10, "#38bdae", anchor="middle"))
         p.append(text(f"{bx + bw / 2:.1f}", base + 14, y, 11, "#7a88a8", anchor="middle"))
-    p.append(text(25, 208, "commits in the default branch of my repos, incl. private and organization", 9, "#7a88a8"))
+    p.append(text(25, 230, "commits by year in the main branch of my repositories (personal, private and organization)", 9, "#7a88a8"))
     p.append("</svg>")
     open("assets/commit-overview.svg", "w", encoding="utf-8").write("\n".join(p))
 
