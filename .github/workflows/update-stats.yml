@@ -1,0 +1,32 @@
+name: Update profile stats
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # каждый понедельник в 03:00 UTC
+  workflow_dispatch: # и вручную из вкладки Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate stats images
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: python3 scripts/generate_stats.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "ElmarNazarov"
+          git config user.email "elmar.nazarov.a@gmail.com"
+          git add assets/*.svg
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update profile stats"
+            git push
+          fi
