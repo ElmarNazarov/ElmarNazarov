@@ -122,8 +122,8 @@ Application for optimizing solar panel placement based on sunlight and shadow an
 
 ## Connect With Me
 
-- Email: **Elmar.Nazarov.A@gmail.com**
-- LinkedIn: **[elmarnazarov](https://www.linkedin.com/in/elmarnazarov)**
+- Email: **elmar.nazarov.a@gmail.com**
+- LinkedIn: **[Elmar Nazarov](https://www.linkedin.com/in/elmarnazarov)**
 - Telegram: **[@Elmar_N](https://t.me/Elmar_N)**
 - GitHub: **[@ElmarNazarov](https://github.com/ElmarNazarov)**
 
