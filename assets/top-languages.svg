@@ -1,43 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="215" viewBox="0 0 495 215" role="img" aria-label="Top languages by commit">
 <rect x="0.5" y="0.5" width="494" height="214" rx="4.5" fill="#1a1b27"/>
 <text x="25" y="35" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="18" font-weight="600" fill="#70a5fd" text-anchor="start">Top Languages by Commit</text>
-<path d="M405.00,58.00 A60,60 0 1 1 402.30,177.94 L403.38,153.96 A36,36 0 1 0 405.00,82.00 Z" fill="#3572A5"/>
-<path d="M402.30,177.94 A60,60 0 0 1 347.41,134.82 L370.44,128.09 A36,36 0 0 0 403.38,153.96 Z" fill="#3178c6"/>
-<path d="M347.41,134.82 A60,60 0 0 1 361.82,76.34 L379.09,93.00 A36,36 0 0 0 370.44,128.09 Z" fill="#f1e05a"/>
-<path d="M361.82,76.34 A60,60 0 0 1 378.74,64.05 L389.24,85.63 A36,36 0 0 0 379.09,93.00 Z" fill="#a9a1e8"/>
-<path d="M378.74,64.05 A60,60 0 0 1 395.37,58.78 L399.22,82.47 A36,36 0 0 0 389.24,85.63 Z" fill="#A97BFF"/>
-<path d="M395.37,58.78 A60,60 0 0 1 402.71,58.04 L403.63,82.03 A36,36 0 0 0 399.22,82.47 Z" fill="#e34c26"/>
-<path d="M402.71,58.04 A60,60 0 0 1 405.00,58.00 L405.00,82.00 A36,36 0 0 0 403.63,82.03 Z" fill="#7a88a8"/>
+<path d="M405.00,58.00 A60,60 0 1 1 400.28,177.81 L402.17,153.89 A36,36 0 1 0 405.00,82.00 Z" fill="#3572A5"/>
+<path d="M400.28,177.81 A60,60 0 0 1 346.74,132.36 L370.05,126.61 A36,36 0 0 0 402.17,153.89 Z" fill="#3178c6"/>
+<path d="M346.74,132.36 A60,60 0 0 1 362.49,75.66 L379.49,92.59 A36,36 0 0 0 370.05,126.61 Z" fill="#f1e05a"/>
+<path d="M362.49,75.66 A60,60 0 0 1 379.35,63.76 L389.61,85.45 A36,36 0 0 0 379.49,92.59 Z" fill="#a9a1e8"/>
+<path d="M379.35,63.76 A60,60 0 0 1 395.58,58.74 L399.35,82.45 A36,36 0 0 0 389.61,85.45 Z" fill="#A97BFF"/>
+<path d="M395.58,58.74 A60,60 0 0 1 402.73,58.04 L403.64,82.03 A36,36 0 0 0 399.35,82.45 Z" fill="#e34c26"/>
+<path d="M402.73,58.04 A60,60 0 0 1 405.00,58.00 L405.00,82.00 A36,36 0 0 0 403.64,82.03 Z" fill="#7a88a8"/>
 <rect x="25" y="54" width="12" height="12" rx="2" fill="#3572A5"/>
 <text x="45" y="64" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">Python</text>
 <rect x="130" y="55" width="150" height="9" rx="4.5" fill="#2a2c3d"/>
 <rect x="130" y="55" width="150.0" height="9" rx="4.5" fill="#3572A5"/>
-<text x="335" y="64" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">50.7%</text>
+<text x="335" y="64" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">51.3%</text>
 <rect x="25" y="72" width="12" height="12" rx="2" fill="#3178c6"/>
 <text x="45" y="82" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">TypeScript</text>
 <rect x="130" y="73" width="150" height="9" rx="4.5" fill="#2a2c3d"/>
-<rect x="130" y="73" width="58.5" height="9" rx="4.5" fill="#3178c6"/>
-<text x="335" y="82" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">19.8%</text>
+<rect x="130" y="73" width="58.2" height="9" rx="4.5" fill="#3178c6"/>
+<text x="335" y="82" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">19.9%</text>
 <rect x="25" y="90" width="12" height="12" rx="2" fill="#f1e05a"/>
 <text x="45" y="100" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">JavaScript</text>
 <rect x="130" y="91" width="150" height="9" rx="4.5" fill="#2a2c3d"/>
-<rect x="130" y="91" width="49.5" height="9" rx="4.5" fill="#f1e05a"/>
-<text x="335" y="100" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">16.7%</text>
+<rect x="130" y="91" width="47.7" height="9" rx="4.5" fill="#f1e05a"/>
+<text x="335" y="100" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">16.3%</text>
 <rect x="25" y="108" width="12" height="12" rx="2" fill="#a9a1e8"/>
 <text x="45" y="118" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">CSS</text>
 <rect x="130" y="109" width="150" height="9" rx="4.5" fill="#2a2c3d"/>
-<rect x="130" y="109" width="16.5" height="9" rx="4.5" fill="#a9a1e8"/>
-<text x="335" y="118" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">5.6%</text>
+<rect x="130" y="109" width="16.1" height="9" rx="4.5" fill="#a9a1e8"/>
+<text x="335" y="118" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">5.5%</text>
 <rect x="25" y="126" width="12" height="12" rx="2" fill="#A97BFF"/>
 <text x="45" y="136" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">Kotlin</text>
 <rect x="130" y="127" width="150" height="9" rx="4.5" fill="#2a2c3d"/>
-<rect x="130" y="127" width="13.7" height="9" rx="4.5" fill="#A97BFF"/>
-<text x="335" y="136" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">4.6%</text>
+<rect x="130" y="127" width="13.2" height="9" rx="4.5" fill="#A97BFF"/>
+<text x="335" y="136" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">4.5%</text>
 <rect x="25" y="144" width="12" height="12" rx="2" fill="#e34c26"/>
 <text x="45" y="154" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">HTML</text>
 <rect x="130" y="145" width="150" height="9" rx="4.5" fill="#2a2c3d"/>
-<rect x="130" y="145" width="5.8" height="9" rx="4.5" fill="#e34c26"/>
-<text x="335" y="154" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">2.0%</text>
+<rect x="130" y="145" width="5.6" height="9" rx="4.5" fill="#e34c26"/>
+<text x="335" y="154" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="end">1.9%</text>
 <rect x="25" y="162" width="12" height="12" rx="2" fill="#7a88a8"/>
 <text x="45" y="172" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="#38bdae" text-anchor="start">Other</text>
 <rect x="130" y="163" width="150" height="9" rx="4.5" fill="#2a2c3d"/>
