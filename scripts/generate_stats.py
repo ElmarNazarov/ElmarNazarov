@@ -1,11 +1,13 @@
-"""Обновляет assets/top-languages.svg и assets/commit-overview.svg по коммитам автора во всех его репозиториях.
+"""Собирает data/stats.json: коммиты и языки автора по всем его репозиториям, календарь вкладов и стрик.
+
+Картинки по этим данным рисует scripts/render.py.
 
 Запускается GitHub Action'ом (см. .github/workflows/update-stats.yml). Нужен токен в переменной STATS_TOKEN
 (PAT с правами repo и read:org: приватные репозитории и организация иначе не видны).
 """
 import collections
+import datetime
 import json
-import math
 import os
 import shutil
 import subprocess
@@ -31,10 +33,7 @@ LANG = {
 }
 SKIP = ("node_modules/", "package-lock.json", ".min.", "versions/", ".contentlayer/", "venv/", "site-packages/",
         "/vendor/", "dist/", "build/", "generated/", "static/admin/", "/pods/", "bootstrap", "jquery", ".bundle.")
-COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "CSS": "#a9a1e8", "Kotlin": "#A97BFF",
-          "Shell": "#89e051", "HTML": "#e34c26", "Java": "#b07219", "Dart": "#00B4AB", "PHP": "#4F5D95",
-          "Go": "#00ADD8", "Other": "#7a88a8"}
-FONT = "Segoe UI, Ubuntu, Sans-Serif"
+OUT = "data/stats.json"
 
 
 def api(path):
@@ -63,9 +62,14 @@ def main():
     for full, fork in sorted(repos().items()):
         dst = os.path.join(tmp, full.replace("/", "__"))
         url = f"https://x-access-token:{TOKEN}@github.com/{full}.git"
-        subprocess.run(["git", "clone", "-q", "--bare", "--single-branch", url, dst], capture_output=True)
-        if not os.path.isdir(dst):
-            continue
+        for _ in range(2):
+            ok = subprocess.run(["git", "clone", "-q", "--bare", "--single-branch", url, dst], capture_output=True).returncode == 0
+            if ok:
+                break
+            shutil.rmtree(dst, ignore_errors=True)
+        if not ok:
+            # молча пропущенный репозиторий = заниженные цифры
+            sys.exit(f"ERROR: cannot clone {full}")
         cmd = ["git", "-C", dst, "log", "--no-merges", "--numstat", "--format=@@%ad", "--date=format:%Y"]
         cmd += ["--author=" + e for e in EMAILS]
         out = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
@@ -91,84 +95,59 @@ def main():
     shutil.rmtree(tmp, ignore_errors=True)
     if not years:
         sys.exit("no commits found: check STATS_TOKEN scopes and STATS_EMAILS")
-    render_languages(langs)
-    render_overview(years, used)
-    print("commits", sum(years.values()), "repos", used)
+    days = calendar(int(min(years)))
+    stats = {"commits": sum(years.values()), "repos": used, "years": dict(sorted(years.items())),
+             "languages": shares(langs), **streaks(days)}
+    try:
+        before = json.load(open(OUT, encoding="utf-8"))["commits"]
+    except FileNotFoundError:
+        before = 0
+    if stats["commits"] < before * 0.9 and not os.environ.get("ALLOW_DROP"):
+        sys.exit(f"ERROR: commits fell from {before} to {stats['commits']}, the data looks incomplete")
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(stats, f, ensure_ascii=False, indent=1)
+    print("commits", stats["commits"], "repos", used, "streak", stats["streak"]["days"])
 
 
-def text(x, y, s, size, fill, weight="400", anchor="start"):
-    return (f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" font-weight="{weight}" '
-            f'fill="{fill}" text-anchor="{anchor}">{s}</text>')
-
-
-def render_languages(langs):
+def shares(langs):
     total = sum(langs.values())
-    main_ = [(k, v) for k, v in langs.most_common() if v / total >= 0.01][:7]
-    other = total - sum(v for _, v in main_)
-    if other > 0:
-        main_.append(("Other", other))
-    W, H, cx, cy, R, r = 495, 215, 405, 118, 60, 36
-    top = max(v for _, v in main_)
-    p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Top languages by commit">',
-         '<rect x="0.5" y="0.5" width="494" height="214" rx="4.5" fill="#1a1b27"/>',
-         text(25, 35, "Top Languages by Commit", 18, "#70a5fd", "600")]
-    angle = -math.pi / 2
-    for name, v in main_:
-        frac = v / total
-        a2 = angle + 2 * math.pi * frac
-        large = 1 if frac > 0.5 else 0
-        pts = [(R, angle), (R, a2), (r, a2), (r, angle)]
-        xy = [(cx + rr * math.cos(a), cy + rr * math.sin(a)) for rr, a in pts]
-        d = (f"M{xy[0][0]:.2f},{xy[0][1]:.2f} A{R},{R} 0 {large} 1 {xy[1][0]:.2f},{xy[1][1]:.2f} "
-             f"L{xy[2][0]:.2f},{xy[2][1]:.2f} A{r},{r} 0 {large} 0 {xy[3][0]:.2f},{xy[3][1]:.2f} Z")
-        p.append(f'<path d="{d}" fill="{COLORS.get(name, "#7a88a8")}"/>')
-        angle = a2
-    y = 64
-    for name, v in main_:
-        color = COLORS.get(name, "#7a88a8")
-        p.append(f'<rect x="25" y="{y - 10}" width="12" height="12" rx="2" fill="{color}"/>')
-        p.append(text(45, y, name, 13, "#38bdae"))
-        p.append(f'<rect x="130" y="{y - 9}" width="150" height="9" rx="4.5" fill="#2a2c3d"/>')
-        p.append(f'<rect x="130" y="{y - 9}" width="{max(4, 150 * v / top):.1f}" height="9" rx="4.5" fill="{color}"/>')
-        p.append(text(335, y, f"{100 * v / total:.1f}%", 13, "#38bdae", anchor="end"))
-        y += 18
-    p.append(text(25, 207, "share of lines changed in my commits, all repos (incl. private)", 9, "#7a88a8"))
-    p.append("</svg>")
-    open("assets/top-languages.svg", "w", encoding="utf-8").write("\n".join(p))
+    top = [(k, v) for k, v in langs.most_common() if v / total >= 0.01][:7]
+    return [[k, round(100 * v / total, 1)] for k, v in top]
 
 
-CHART_YEARS = 7  # на графике последние N лет; цифры сверху считаются за все годы
+def calendar(first_year):
+    """{дата: вклады} из календаря GitHub, от первого года до сегодня."""
+    query = """query($u:String!,$f:DateTime!,$t:DateTime!){user(login:$u){contributionsCollection(from:$f,to:$t){
+      contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}"""
+    now, days = datetime.datetime.now(datetime.timezone.utc), {}
+    for year in range(first_year, now.year + 1):
+        end = min(now, datetime.datetime(year, 12, 31, 23, 59, 59, tzinfo=datetime.timezone.utc))
+        r = subprocess.run(["gh", "api", "graphql", "-f", "query=" + query, "-f", "u=" + USER, "-f", f"f={year}-01-01T00:00:00Z",
+                            "-f", "t=" + end.strftime("%Y-%m-%dT%H:%M:%SZ")],
+                           capture_output=True, text=True, encoding="utf-8", env={**os.environ, "GH_TOKEN": TOKEN})
+        if r.returncode != 0:
+            sys.exit(f"ERROR: calendar {year}: {(r.stderr or r.stdout).strip()[:300]}")
+        for week in json.loads(r.stdout)["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]:
+            for d in week["contributionDays"]:
+                days[d["date"]] = d["contributionCount"]
+    return days
 
 
-def render_overview(years, used):
-    total = sum(years.values())
-    first, last = int(min(years)), int(max(years))
-    window = list(range(max(first, last - CHART_YEARS + 1), last + 1))
-    counts = [years.get(str(y), 0) for y in window]
-    mx = max(counts)
-    W, H = 495, 240
-    p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Commit overview">',
-         '<rect x="0.5" y="0.5" width="494" height="239" rx="4.5" fill="#1a1b27"/>',
-         text(25, 35, "Commit Overview", 18, "#70a5fd", "600")]
-    stats = [(f"{total:,}".replace(",", " "), "commits"), (str(used), "repositories"),
-             (str(last - first + 1), "years active"), (f"{first}", "active since")]
-    col = (W - 50) / len(stats)
-    for i, (num, label) in enumerate(stats):
-        p.append(text(f"{25 + i * col:.1f}", 72, num, 22, "#bf91f3", "700"))
-        p.append(text(f"{25 + i * col:.1f}", 90, label, 11, "#38bdae"))
-    n = len(window)
-    gap = 14
-    bw = (W - 50 - gap * (n - 1)) / n
-    base, top = 190, 112
-    for i, (yr, c) in enumerate(zip(window, counts)):
-        h = max(2, (base - top - 14) * c / mx)
-        bx = 25 + i * (bw + gap)
-        p.append(f'<rect x="{bx:.1f}" y="{base - h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="3" fill="#bf91f3"/>')
-        p.append(text(f"{bx + bw / 2:.1f}", f"{base - h - 4:.1f}", c, 10, "#38bdae", anchor="middle"))
-        p.append(text(f"{bx + bw / 2:.1f}", base + 14, yr, 11, "#7a88a8", anchor="middle"))
-    p.append(text(25, 230, f"commits per year (last {CHART_YEARS} years) in the main branch of my repositories; totals above are for all years", 9, "#7a88a8"))
-    p.append("</svg>")
-    open("assets/commit-overview.svg", "w", encoding="utf-8").write("\n".join(p))
+def streaks(days):
+    dates = sorted(days)
+    runs, run = [], []
+    for d in dates:
+        if days[d]:
+            run.append(d)
+        elif d != dates[-1]:  # сегодня ещё не кончилось: пустой сегодняшний день стрик не прерывает
+            if run:
+                runs.append(run)
+            run = []
+    longest = max([len(r) for r in runs + [run]])
+    year = dates[-365:]
+    return {"updated": dates[-1], "year": [[d, days[d]] for d in year], "year_total": sum(days[d] for d in year),
+            "streak": {"days": len(run), "since": run[0] if run else None, "longest": longest,
+                       "counts": [days[d] for d in run]}}
 
 
 if __name__ == "__main__":

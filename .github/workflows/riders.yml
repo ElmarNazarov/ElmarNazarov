@@ -1,0 +1,29 @@
+name: Put a visitor on the road
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: profile-riders
+
+jobs:
+  ride:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'ride:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/riders.py collect
+      - run: python3 scripts/render.py riders
+      - run: bash scripts/commit.sh "Update visitors on the road"
+      - run: python3 scripts/riders.py reply

@@ -2,31 +2,31 @@ name: Update profile stats
 
 on:
   schedule:
-    - cron: "0 3 * * 1" # каждый понедельник в 03:00 UTC
+    - cron: "43 19 * * *" # каждый день в 19:43 UTC (23:43 по UTC+4), чтобы сегодняшний день уже был виден
   workflow_dispatch: # и вручную из вкладки Actions
 
 permissions:
   contents: write
 
+concurrency:
+  group: profile-stats
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - name: Generate stats images
+      - name: Collect stats
         env:
           STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
         run: python3 scripts/generate_stats.py
 
+      - name: Draw pictures
+        run: python3 scripts/render.py stats
+
       - name: Commit changes
-        run: |
-          git config user.name "ElmarNazarov"
-          git config user.email "elmar.nazarov.a@gmail.com"
-          git add assets/*.svg
-          if git diff --cached --quiet; then
-            echo "No changes"
-          else
-            git commit -m "Update profile stats"
-            git push
-          fi
+        run: bash scripts/commit.sh "Update profile stats"
