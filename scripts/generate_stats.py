@@ -17,7 +17,8 @@ USER = os.environ.get("STATS_USER", "ElmarNazarov")
 ORGS = [o for o in os.environ.get("STATS_ORGS", "RMG-DEVELOP").split(",") if o]
 EMAILS = [e for e in os.environ.get(
     "STATS_EMAILS",
-    "elmar.nazarov.a@gmail.com,103438030+ElmarNazarov@users.noreply.github.com,elmar@rmgroup.website",
+    "elmar.nazarov.a@gmail.com,250116174+ElmarNazarov@users.noreply.github.com,"
+    "103438030+ElmarNazarov@users.noreply.github.com,elmar@rmgroup.website",
 ).split(",") if e]
 # репозитории, где у автора нет своей работы (форки чужих проектов не считаем)
 SKIP_FORKS = True
