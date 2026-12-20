@@ -105,14 +105,11 @@ A pipeline for extracting and matching supplier product information, combining f
 ### CRM AI Assistant
 A mobile-accessible RAG-based assistant with MCP tool integrations, multi-provider LLM support, evaluations and observability.
 
-### Call Center Speech Analysis
-AI-powered application for analyzing calls, separating client and employee speech, rating satisfaction, and monitoring performance.
+### [ContractLens](https://github.com/ElmarNazarov/ContractLens)
+A Rust tool that checks data mappings between schemas before they reach production. It uses the Z3 solver to prove that a mapping is safe or shows the exact records that break it, and compiles accepted mappings to sandboxed WebAssembly adapters.
 
-### Plastic Recycling App
-Prototype app for identifying plastic waste, mapping locations, and proposing recycling solutions.
-
-### Solar Panel Planner
-Application for optimizing solar panel placement based on sunlight and shadow analysis.
+### [BugClone](https://github.com/ElmarNazarov/BugClone)
+A platform that turns bug reports into verified, minimal, replayable Bug Capsules: an isolated environment, synthetic data and an executable test. Verdicts come from a deterministic oracle rather than an AI model, and proposed fixes can be checked the same way.
 
 ---
 
