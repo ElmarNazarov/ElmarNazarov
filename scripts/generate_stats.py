@@ -95,13 +95,13 @@ def main():
     shutil.rmtree(tmp, ignore_errors=True)
     if not years:
         sys.exit("no commits found: check STATS_TOKEN scopes and STATS_EMAILS")
-    days, year_total = calendar(int(min(years)))
+    days, year_total, year = calendar(int(min(years)))
     contributions = collections.Counter()
     for d, n in days.items():
         contributions[d[:4]] += n
     stats = {"commits": sum(years.values()), "repos": used, "years": dict(sorted(years.items())),
              "contributions": dict(sorted(contributions.items())),
-             "languages": shares(langs), **streaks(days), "year_total": year_total}
+             "languages": shares(langs), **streaks(days, year), "year_total": year_total}
     try:
         before = json.load(open(OUT, encoding="utf-8"))["commits"]
     except FileNotFoundError:
@@ -122,12 +122,13 @@ def shares(langs):
 def calendar(first_year):
     """({дата: вклады} от первого года до сегодня, вклады за последний год): те же числа, что на странице профиля.
 
-    «Сегодня» берём из календаря самого GitHub: он считает сутки по часовому поясу автора, а не по UTC.
+    Сутки считаем по моему часовому поясу: без заголовка Time-Zone сервер Actions получил бы календарь по UTC,
+    и ночные коммиты попали бы во вчерашний день. Третьим отдаём последний год целыми неделями, с воскресенья.
     """
     def ask(args=""):
         query = "query($u:String!){user(login:$u){contributionsCollection%s{contributionCalendar{" \
                 "totalContributions weeks{contributionDays{date contributionCount}}}}}}" % args
-        r = subprocess.run(["gh", "api", "graphql", "-f", "query=" + query, "-f", "u=" + USER],
+        r = subprocess.run(["gh", "api", "graphql", "-H", "Time-Zone: Asia/Baku", "-f", "query=" + query, "-f", "u=" + USER],
                            capture_output=True, text=True, encoding="utf-8", env={**os.environ, "GH_TOKEN": TOKEN})
         if r.returncode != 0:
             sys.exit(f"ERROR: calendar {args}: {(r.stderr or r.stdout).strip()[:300]}")
@@ -137,12 +138,15 @@ def calendar(first_year):
     recent, total = ask()
     today, days = max(recent), {}
     for year in range(first_year, int(today[:4]) + 1):
-        got, _ = ask(f'(from:"{year}-01-01T00:00:00Z",to:"{year}-12-31T23:59:59Z")')
+        got, _ = ask(f'(from:"{year}-01-01T00:00:00+04:00",to:"{year}-12-31T23:59:59+04:00")')
         days.update((d, n) for d, n in got.items() if d <= today)
-    return days, total
+    year = sorted(d for d in recent if d <= today)
+    while datetime.date.fromisoformat(year[0]).weekday() != 6:  # 6 = воскресенье, как в графике GitHub
+        year.pop(0)
+    return days, total, year
 
 
-def streaks(days):
+def streaks(days, year):
     dates = sorted(days)
     runs, run = [], []
     for d in dates:
@@ -153,7 +157,6 @@ def streaks(days):
                 runs.append(run)
             run = []
     longest = max([len(r) for r in runs + [run]])
-    year = dates[-365:]
     return {"updated": dates[-1], "year": [[d, days[d]] for d in year],
             "streak": {"days": len(run), "since": run[0] if run else None, "longest": longest,
                        "counts": [days[d] for d in run]}}

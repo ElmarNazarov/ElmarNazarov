@@ -190,7 +190,8 @@ def hero(stats, theme, c):
         x, bw = i * slot + 1, slot - 2
         bh = 64 + 134 * t / best  # основание одинаковое, чтобы поместились семь окон
         walls[i % 2] += f"M{n(x)},{base}V{n(base - bh)}H{n(x + bw)}V{base}Z"
-        for k, (_, v) in enumerate(wk):
+        for k in range(7):  # у текущей недели впереди пустые дни: окна есть, но не горят
+            v = wk[k][1] if k < len(wk) else 0
             cell = f"M{n(x + 4)},{n(base - 12 - k * 8)}h{n(bw - 8)}v4h{n(8 - bw)}z"
             if v:
                 lit += cell
