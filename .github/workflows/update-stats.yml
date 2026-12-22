@@ -2,7 +2,7 @@ name: Update profile stats
 
 on:
   schedule:
-    - cron: "43 19 * * *" # каждый день в 19:43 UTC (23:43 по UTC+4), чтобы сегодняшний день уже был виден
+    - cron: "43 1-22/3 * * *" # каждые 3 часа; GitHub может задержать или пропустить запуск, следующий догонит
   workflow_dispatch: # и вручную из вкладки Actions
 
 permissions:

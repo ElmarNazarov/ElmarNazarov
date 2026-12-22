@@ -21,9 +21,9 @@ Pick a ride and it appears on this road with your GitHub name. Pick one, then pr
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/night/dashboard.svg"><img src="assets/day/dashboard.svg" alt="Dashboard: current streak, all commits, contributions in the past year and repositories" width="100%"></picture>
 
-### Commits by year
+### Contributions by year
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/night/years.svg"><img src="assets/day/years.svg" alt="Race of the years: the more commits in a year, the further its car has driven" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/night/years.svg"><img src="assets/day/years.svg" alt="Race of the years: the more contributions in a year, the further its car has driven" width="100%"></picture>
 
 ### Languages
 

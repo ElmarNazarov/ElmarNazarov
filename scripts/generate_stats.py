@@ -95,9 +95,13 @@ def main():
     shutil.rmtree(tmp, ignore_errors=True)
     if not years:
         sys.exit("no commits found: check STATS_TOKEN scopes and STATS_EMAILS")
-    days = calendar(int(min(years)))
+    days, year_total = calendar(int(min(years)))
+    contributions = collections.Counter()
+    for d, n in days.items():
+        contributions[d[:4]] += n
     stats = {"commits": sum(years.values()), "repos": used, "years": dict(sorted(years.items())),
-             "languages": shares(langs), **streaks(days)}
+             "contributions": dict(sorted(contributions.items())),
+             "languages": shares(langs), **streaks(days), "year_total": year_total}
     try:
         before = json.load(open(OUT, encoding="utf-8"))["commits"]
     except FileNotFoundError:
@@ -116,21 +120,26 @@ def shares(langs):
 
 
 def calendar(first_year):
-    """{дата: вклады} из календаря GitHub, от первого года до сегодня."""
-    query = """query($u:String!,$f:DateTime!,$t:DateTime!){user(login:$u){contributionsCollection(from:$f,to:$t){
-      contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}"""
-    now, days = datetime.datetime.now(datetime.timezone.utc), {}
-    for year in range(first_year, now.year + 1):
-        end = min(now, datetime.datetime(year, 12, 31, 23, 59, 59, tzinfo=datetime.timezone.utc))
-        r = subprocess.run(["gh", "api", "graphql", "-f", "query=" + query, "-f", "u=" + USER, "-f", f"f={year}-01-01T00:00:00Z",
-                            "-f", "t=" + end.strftime("%Y-%m-%dT%H:%M:%SZ")],
+    """({дата: вклады} от первого года до сегодня, вклады за последний год): те же числа, что на странице профиля.
+
+    «Сегодня» берём из календаря самого GitHub: он считает сутки по часовому поясу автора, а не по UTC.
+    """
+    def ask(args=""):
+        query = "query($u:String!){user(login:$u){contributionsCollection%s{contributionCalendar{" \
+                "totalContributions weeks{contributionDays{date contributionCount}}}}}}" % args
+        r = subprocess.run(["gh", "api", "graphql", "-f", "query=" + query, "-f", "u=" + USER],
                            capture_output=True, text=True, encoding="utf-8", env={**os.environ, "GH_TOKEN": TOKEN})
         if r.returncode != 0:
-            sys.exit(f"ERROR: calendar {year}: {(r.stderr or r.stdout).strip()[:300]}")
-        for week in json.loads(r.stdout)["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]:
-            for d in week["contributionDays"]:
-                days[d["date"]] = d["contributionCount"]
-    return days
+            sys.exit(f"ERROR: calendar {args}: {(r.stderr or r.stdout).strip()[:300]}")
+        c = json.loads(r.stdout)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        return {d["date"]: d["contributionCount"] for w in c["weeks"] for d in w["contributionDays"]}, c["totalContributions"]
+
+    recent, total = ask()
+    today, days = max(recent), {}
+    for year in range(first_year, int(today[:4]) + 1):
+        got, _ = ask(f'(from:"{year}-01-01T00:00:00Z",to:"{year}-12-31T23:59:59Z")')
+        days.update((d, n) for d, n in got.items() if d <= today)
+    return days, total
 
 
 def streaks(days):
@@ -145,7 +154,7 @@ def streaks(days):
             run = []
     longest = max([len(r) for r in runs + [run]])
     year = dates[-365:]
-    return {"updated": dates[-1], "year": [[d, days[d]] for d in year], "year_total": sum(days[d] for d in year),
+    return {"updated": dates[-1], "year": [[d, days[d]] for d in year],
             "streak": {"days": len(run), "since": run[0] if run else None, "longest": longest,
                        "counts": [days[d] for d in run]}}
 

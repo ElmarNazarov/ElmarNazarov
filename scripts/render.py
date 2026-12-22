@@ -237,7 +237,7 @@ def dashboard(stats, theme, c):
         since = datetime.date.fromisoformat(s["since"])
         svg.text(cx, 318, f"Since {since.day} {since:%B}" + (", my longest yet" if s["days"] >= s["longest"] else f", longest {s['longest']}"), 23, c["soft"], "sans", "middle")
     for i, (value, label) in enumerate(((stats["commits"], "commits, all years"), (stats["year_total"], "contributions, past year"), (stats["repos"], "repositories with my code"))):
-        y = 34 + i * 98
+        y = 26 + i * 90
         digits = f"{value:,}"
         x = 470
         for ch in digits:  # одометр
@@ -248,14 +248,16 @@ def dashboard(stats, theme, c):
             svg.text(x + 23, y + 49, ch, 38, c["on_road"], "display", "middle")
             x += 50
         svg.text(x + 14, y + 44, label, 25, c["ink"])
+    day = datetime.date.fromisoformat(stats["updated"])
+    svg.text(470, 318, f"Updated {day.day} {day:%B %Y}", 23, c["soft"])
     svg.save(theme, "dashboard")
 
 
 def years(stats, theme, c):
-    rows = list(stats["years"].items())[::-1][:7]
+    rows = list(stats["contributions"].items())[::-1][:7]
     lane, w = 70, 1000
     h = lane * len(rows) + 12
-    svg = Svg(w, h, "Commits by year: " + ", ".join(f"{y}: {v}" for y, v in rows),
+    svg = Svg(w, h, "Contributions by year: " + ", ".join(f"{y}: {v}" for y, v in rows),
               SPIN + BOB + HOVER + "@keyframes drive{from{transform:translateX(var(--d))}}.r{animation:drive 2.4s cubic-bezier(.2,.8,.3,1) backwards}"
               "@keyframes trail{from{transform:scaleX(0)}}.t{animation:trail 2.4s cubic-bezier(.2,.8,.3,1) backwards;transform-box:fill-box;transform-origin:0 50%}")
     svg.gradient("trail", c["neon"], c["neon"], .05, .85, down=False)
