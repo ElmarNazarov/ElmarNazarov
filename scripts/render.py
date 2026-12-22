@@ -214,7 +214,7 @@ def hero(stats, theme, c):
 def dashboard(stats, theme, c):
     s, w, h = stats["streak"], 1000, 344
     top = next((m for m in (30, 50, 100, 150, 200, 365, 500, 730, 1000) if m > s["days"]), s["days"] + 100)
-    svg = Svg(w, h, f"Current streak: {s['days']} days, longest {s['longest']}. {stats['commits']} commits in {stats['repos']} repositories, "
+    svg = Svg(w, h, f"Current streak: {s['days']} days, longest {s['longest']}. {sum(stats['contributions'].values())} contributions in all years, {stats['repos']} repositories, "
               f"{stats['year_total']} contributions in the past year.",
               "@keyframes on{from{opacity:0}}.o{animation:on .25s linear backwards}@keyframes needle{from{transform:rotate(-230deg)}}"
               ".n{animation:needle 2.2s cubic-bezier(.3,.9,.4,1) backwards}")
@@ -236,7 +236,7 @@ def dashboard(stats, theme, c):
     if s["days"]:
         since = datetime.date.fromisoformat(s["since"])
         svg.text(cx, 318, f"Since {since.day} {since:%B}" + (", my longest yet" if s["days"] >= s["longest"] else f", longest {s['longest']}"), 23, c["soft"], "sans", "middle")
-    for i, (value, label) in enumerate(((stats["commits"], "commits, all years"), (stats["year_total"], "contributions, past year"), (stats["repos"], "repositories with my code"))):
+    for i, (value, label) in enumerate(((sum(stats["contributions"].values()), "all contributions"), (stats["year_total"], "in the past year"), (stats["repos"], "repositories with my code"))):
         y = 26 + i * 90
         digits = f"{value:,}"
         x = 470

@@ -19,7 +19,7 @@ Pick a ride and it appears on this road with your GitHub name. Pick one, then pr
 
 ## My numbers
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/night/dashboard.svg"><img src="assets/day/dashboard.svg" alt="Dashboard: current streak, all commits, contributions in the past year and repositories" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/night/dashboard.svg"><img src="assets/day/dashboard.svg" alt="Dashboard: current streak, contributions in all years and in the past year and repositories" width="100%"></picture>
 
 ### Contributions by year
 
