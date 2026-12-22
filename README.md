@@ -46,6 +46,12 @@ A Rust tool that checks data mappings between schemas before they reach producti
 ### [BugClone](https://github.com/ElmarNazarov/BugClone)
 A platform that turns bug reports into verified, minimal, replayable Bug Capsules: an isolated environment, synthetic data and an executable test. Verdicts come from a deterministic oracle rather than an AI model, and proposed fixes can be checked the same way.
 
+### [RolloutLab](https://github.com/ElmarNazarov/RolloutLab)
+A tool that rehearses a release before it reaches anyone. It models service versions, database migrations and feature flags, searches for a rollout order that keeps every intermediate state valid, then tests it step by step in an isolated lab with real containers. Built with Go, Rust and Next.js.
+
+### [StateForensics](https://github.com/ElmarNazarov/StateForensics)
+A read-only, self-hosted tool that finds where an ERP, databases and event streams disagree. It explains each mismatch with an evidence graph and rehearses a candidate fix in an isolated lab, never against production. Built with Go and Rust.
+
 ## What I work on
 
 - **Enterprise software:** ERP/CRM platforms, procurement, logistics, inventory, accounting and business process automation.
